@@ -11,10 +11,29 @@
 
     <div class="section_wrap">
         <div class="container">
+            <dialog id="input-dialog">
+                <form action="">
+                    <div class="form_layout">
+                        <div class="player_wrap">
+                            <label for="player1-input">Player 1 name</label>
+                            <input type="text" id="player1-input" name="player1-input" placeholder="Player 1">
+                        </div>
+                         <div class="player_wrap">
+                            <label for="player2-input">Player 2 name</label>
+                            <input type="text" id="player2-input" name="player2-input" placeholder="Player 2">
+                        </div>
+                    </div>
+                    <button id="player-button">Start game</button>
+                    
+                </form>
+            </dialog>
             <div class="player_turn"></div>
             <div class="grid_wrapper">
             </div>
-            <button id="reset-btn">Reset</button>
+            <div class="btn_wrap">
+                <button id="modal-trigger">Change name</button>
+                <button id="reset-btn">Reset</button>
+            </div>
         </div>
     </div>
 </body>

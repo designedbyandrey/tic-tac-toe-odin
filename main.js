@@ -59,6 +59,13 @@ const players = [
   player("Player Two", "O")
 ];
 
+const setPlayers = (player1, player2) => {
+    players[0] = player(player1, "X");
+    players[1] = player(player2, "O");
+    console.log(players)
+    activePlayer = players[0];
+}
+
 let activePlayer = players[0]
 const getActivePlayer = () => activePlayer;
 let gameState = "playing"
@@ -136,6 +143,7 @@ return {
     resetGame,
     getActivePlayer,
     getGameState,
+    setPlayers,
 }
 
 })()
@@ -160,11 +168,11 @@ const gameDraw = (() => {
 
     const updateScreen = () => {
         if (gameController.getGameState() == "win") {
-            playerTurnDiv.textContent = `${gameController.getActivePlayer().name} Has won`
+            playerTurnDiv.textContent = `${gameController.getActivePlayer().name} wins`
         } else if (gameController.getGameState() == "draw") {
             playerTurnDiv.textContent = "The game is a draw"
         } else { 
-            playerTurnDiv.textContent = `Its ${gameController.getActivePlayer().name} turn` 
+            playerTurnDiv.textContent = `Its ${gameController.getActivePlayer().name}'s turn` 
         }
 
         const board = gameBoard.getBoard()
@@ -190,9 +198,33 @@ const gameDraw = (() => {
     } 
     resetToggle()
 
+    // Handling player Input
+    const playerButton = document.querySelector("#player-button")
+    playerButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        const player1Input = document.querySelector("[name ='player1-input']").value
+        const player2Input = document.querySelector("[name ='player2-input']").value    
+        gameController.setPlayers(player1Input, player2Input)  
+        dialog.close()
+        updateScreen()     
+    })
+
+    
+    const dialogBtn = document.getElementById("modal-trigger")
+    const dialog = document.getElementById("input-dialog")
+    dialog.showModal()
+
+    dialogBtn.addEventListener("click", () => {
+        dialog.showModal()
+    })
+
+
     return {
         updateScreen,
     }
 })()
 
 gameDraw.updateScreen()
+
+
+

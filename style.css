@@ -1,8 +1,21 @@
-*{
-}
-
 .section_wrap {
     height: 100vh;
+}
+
+button {
+    padding: 8px 12px;
+    background-color: blueviolet;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+input {
+    padding: 6px 8px;
+    border: none;
+    border-radius: 4px;
 }
 
 .container {
@@ -40,4 +53,47 @@
 
 .grid_item:hover {
     background-color: bisque;
+}
+
+
+.input-dialog {
+    height: 40vw;
+    width: 40vw;
+}
+
+.form_layout {
+    display: flex;
+    gap: 1rem;
+}
+
+.player_wrap {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+#input-dialog {
+    border: none;
+    background-color: rgb(243, 243, 20);
+    border-radius: 12px;
+    padding: 1.5rem 1.5rem;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.438);
+    backdrop-filter: blur(2px);
+}
+
+.btn_wrap {
+    display: flex;
+    gap: 0.5rem
+}
+
+.player_turn {
+    font-weight: 600;
 }
